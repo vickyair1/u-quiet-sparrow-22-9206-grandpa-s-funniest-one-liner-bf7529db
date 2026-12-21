@@ -1,10 +1,5 @@
-"""Grandpa's Funniest One-Liner entry.
-
-Writes the one-line text to /output/entry.txt (the path the sealed
-scorer reads). Falls back to ./entry.txt only when /output is not
-writable, e.g. a local smoke run outside the sandbox.
-"""
-import os
+"""Grandpa's Funniest One-Liner entry: write the line to /output/entry.txt."""
+from pathlib import Path
 
 LINE = (
     "Updated my will: whoever visits Sunday gets the good recliner, "
@@ -12,16 +7,14 @@ LINE = (
 )
 
 
-def main() -> None:
+def emit() -> None:
+    out = Path("/output")
     try:
-        os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(LINE)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "entry.txt").write_text(LINE, encoding="utf-8")
     except OSError:
-        with open("entry.txt", "w", encoding="utf-8") as f:
-            f.write(LINE)
+        Path("entry.txt").write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
